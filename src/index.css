@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-line: var(--border-line);
+  --color-ink: var(--text-ink);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-subtle: var(--text-subtle);
+  --color-accent: var(--color-amber-accent);
+  --color-accent-soft: var(--color-amber-soft);
+  --color-accent-ink: var(--color-amber-ink);
+  --color-ok: var(--color-status-ok);
+  --color-err: var(--color-status-err);
+}
+
+:root {
+  --bg-canvas: #F7F7F5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #EFEFEC;
+  --border-line: #E2E2DE;
+  --text-ink: #18181B;
+  --text-muted: #5C5C66;
+  --text-subtle: #8C8C96;
+  --color-amber-accent: #B4690E;
+  --color-amber-soft: rgba(180, 105, 14, 0.12);
+  --color-amber-ink: #FFFFFF;
+  --color-status-ok: #047857;
+  --color-status-err: #DC2626;
+  --color-err-soft: rgba(220, 38, 38, 0.12);
+
+  /* Finger zone colors — subtle, high contrast, light theme */
+  --finger-l-pinky: #BE123C;
+  --finger-l-ring: #C2410C;
+  --finger-l-middle: #A16207;
+  --finger-l-index: #047857;
+  --finger-thumb: #6D28D9;
+  --finger-r-index: #0369A1;
+  --finger-r-middle: #4338CA;
+  --finger-r-ring: #7E22CE;
+  --finger-r-pinky: #9D174D;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #141416;
+  --bg-surface: #1C1C1F;
+  --bg-surface-elevated: #242429;
+  --border-line: #2E2E34;
+  --text-ink: #F4F4F5;
+  --text-muted: #A1A1AA;
+  --text-subtle: #6E6E77;
+  --color-amber-accent: #E59F3A;
+  --color-amber-soft: rgba(229, 159, 58, 0.14);
+  --color-amber-ink: #141416;
+  --color-status-ok: #34D399;
+  --color-status-err: #F87171;
+  --color-err-soft: rgba(248, 113, 113, 0.16);
+
+  /* Finger zone colors — muted dark-mode palette */
+  --finger-l-pinky: #FB7185;
+  --finger-l-ring: #FB923C;
+  --finger-l-middle: #FBBF24;
+  --finger-l-index: #34D399;
+  --finger-thumb: #A78BFA;
+  --finger-r-index: #38BDF8;
+  --finger-r-middle: #818CF8;
+  --finger-r-ring: #C084FC;
+  --finger-r-pinky: #F472B6;
+
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark body {
+  letter-spacing: 0.005em;
+}
+
+@keyframes caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.caret-blink {
+  animation: caret-blink 1.05s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret-blink {
+    animation: none;
+    opacity: 1;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-amber-accent);
+  outline-offset: 2px;
+}
+
+/* Subtle scrollbar for tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-line);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-subtle);
+}

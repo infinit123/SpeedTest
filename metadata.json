@@ -1,0 +1,6 @@
+{
+  "name": "TastaRapida",
+  "description": "Antrenament minimalist de viteză la tastatură în limba română, cu cuvinte aleatorii fără diacritice, tastatură virtuală pe zone de degete, statistici în timp real, grafice de progres salvate local și ghid de ergonomie.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

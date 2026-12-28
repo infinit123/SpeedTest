@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ro" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TastaRapida — Antrenament de viteză la tastatură în română</title>
+    <meta
+      name="description"
+      content="Antrenament minimalist de viteză la tastatură în limba română, cu cuvinte aleatorii fără diacritice, tastatură virtuală pe zone de degete, statistici în timp real, grafice de progres salvate local și ghid de ergonomie."
+    />
+    <meta property="og:title" content="TastaRapida — Antrenament de viteză la tastatură în română" />
+    <meta
+      property="og:description"
+      content="Antrenament minimalist de viteză la tastatură în limba română, cu cuvinte aleatorii fără diacritice, statistici live și grafice de progres."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('tastarapida_settings_v1');
+          var parsed = raw ? JSON.parse(raw) : null;
+          var theme = parsed && parsed.theme === 'light' ? 'light' : 'dark';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
